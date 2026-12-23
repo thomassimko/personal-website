@@ -67,7 +67,7 @@ const capabilities: Capability[] = [
   {
     icon: faRobot,
     title: 'AI product engineering',
-    body: 'Generative AI features: structured context, background generation, clear progress and failure states, and tests from model output to UI.',
+    body: 'Generative AI in production: structured context, background generation, clear progress and failure states, and tests from model output to UI.',
     items: ['LLM features', 'Agent workflows', 'Failure states', 'Testing'],
   },
   {
@@ -234,7 +234,7 @@ const Index = () => (
             Study.com. I build dashboards and data-heavy interfaces, and the
             GraphQL APIs, background jobs, and data systems behind them. My
             current focus is reliable agent workflows and good AI product
-            engineering — generative AI features, and agents in my own workflow,
+            engineering — AI features in production, and agents in my own workflow,
             with verification built in.
           </p>
           <div className="flex flex-wrap items-center gap-4">
@@ -279,7 +279,7 @@ const Index = () => (
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <SectionHeading
             title="How I work"
-            kicker="Simple principles, tested daily by agent-generated code and generative AI features."
+            kicker="Simple principles, tested daily by agent-generated code and AI features in production."
           />
           <div className="grid gap-6 md:grid-cols-3">
             {principles.map((principle) => (
