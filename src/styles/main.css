@@ -1,4 +1,43 @@
-@import 'tailwindcss/tailwind.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-gray-100: #f7fafc;
+  --color-gray-200: #d2d2d2;
+  --color-gray-300: #b4b4b4;
+  --color-gray-400: #cbd5e0;
+  --color-gray-500: #a0aec0;
+  --color-gray-600: #272e32;
+  --color-gray-700: #20272b;
+  --color-gray-800: #192024;
+  --color-gray-900: #151b1e;
+  --color-primary-base: #0d8bd1;
+  --color-primary-hover: #0b75af;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 4rem;
+
+  /* Tailwind v2's custom fontSize scale set size only, so line-height
+     was inherited (1.5). Tailwind v4 pairs each size with its own
+     line-height; pinning these to 1.5 keeps the original spacing. */
+  --text-xs--line-height: 1.5;
+  --text-sm--line-height: 1.5;
+  --text-base--line-height: 1.5;
+  --text-lg--line-height: 1.5;
+  --text-xl--line-height: 1.5;
+  --text-2xl--line-height: 1.5;
+  --text-3xl--line-height: 1.5;
+  --text-4xl--line-height: 1.5;
+  --text-5xl--line-height: 1.5;
+  --text-6xl--line-height: 1.5;
+}
 
 .content p {
   @apply my-6;
@@ -6,13 +45,6 @@
 
 .content ul {
   @apply my-6;
-}
-
-@define-mixin blue-bar {
-  content: "";
-  position: absolute;
-  background-color: theme("colors.primary.base");
-  border-radius: 25px;
 }
 
 img {
@@ -49,7 +81,8 @@ h1 {
   font-weight: 500;
 }
 
-h2, h3 {
+h2,
+h3 {
   font-size: max(3vw, 24px);
   font-weight: 300;
   position: relative;
@@ -57,7 +90,10 @@ h2, h3 {
 }
 
 h3::after {
-  @mixin blue-bar;
+  content: '';
+  position: absolute;
+  background-color: var(--color-primary-base);
+  border-radius: 25px;
   transform: translateY(-50%);
   width: 50px;
   height: 4px;
@@ -65,49 +101,52 @@ h3::after {
   top: 50%;
 }
 
-.project-item {
-  &:nth-child(2n + 1) {
-    @apply sm:flex-row-reverse;
+@media (min-width: 640px) {
+  .project-item:nth-child(2n + 1) {
+    flex-direction: row-reverse;
   }
-
-  .project-item__header::before {
-    @mixin blue-bar;
-    width: 4px;
-    height: 100%;
-    left: 0;
-    top: 0;
-  }
-
 }
 
+.project-item .project-item__header::before {
+  content: '';
+  position: absolute;
+  background-color: var(--color-primary-base);
+  border-radius: 25px;
+  width: 4px;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
 
 .white-button {
   color: white;
   cursor: pointer;
+}
 
-  &:hover {
-    color: theme("colors.gray.200");
-    border-bottom: none;
-    text-decoration: none;
-  }
+.white-button:hover {
+  color: var(--color-gray-200);
+  border-bottom: none;
+  text-decoration: none;
 }
 
 .blue-button {
   color: white;
-  background-color: theme("colors.primary.base");
-  padding: .5em 1em;
-  border-radius: .25em;
+  background-color: var(--color-primary-base);
+  padding: 0.5em 1em;
+  border-radius: 0.25em;
   border-bottom: none;
   text-decoration: none;
   cursor: pointer;
-
-  &:hover {
-     background-color: theme("colors.primary.hover");
-   }
 }
 
-.about-item:not(.about-item:nth-child(2)) {
-  @apply md:mt-16;
+.blue-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+@media (min-width: 768px) {
+  .about-item:not(.about-item:nth-child(2)) {
+    margin-top: 4rem;
+  }
 }
 
 .tech-stack svg.svg-inline--fa {

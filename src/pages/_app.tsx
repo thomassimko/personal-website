@@ -1,5 +1,5 @@
 import { config } from '@fortawesome/fontawesome-svg-core';
-import { AppProps } from 'next/app';
+import type { AppProps } from 'next/app';
 
 import '../styles/main.css';
 import '@fortawesome/fontawesome-svg-core/styles.css';

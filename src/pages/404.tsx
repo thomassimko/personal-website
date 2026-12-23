@@ -15,14 +15,12 @@ const Custom404 = () => (
       >
         Sorry, we couldn&apos;t find what you&apos;re looking for
       </h2>
-      <Link href="/" passHref>
-        <button
-          type="button"
-          className="blue-button"
-          style={{ fontSize: 'max(min(20px, 3vw), 14px)' }}
-        >
-          Home
-        </button>
+      <Link
+        href="/"
+        className="blue-button"
+        style={{ fontSize: 'max(min(20px, 3vw), 14px)' }}
+      >
+        Home
       </Link>
     </div>
   </div>

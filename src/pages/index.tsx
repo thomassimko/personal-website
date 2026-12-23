@@ -54,7 +54,7 @@ const Index = () => {
         meta={
           <Meta
             title="Thomas Simko"
-            description="Next js Boilerplate is the perfect starter code for your project. Build your React application with the Next.js framework."
+            description="Thomas Simko is a collaborative, data-driven full-stack software engineer who is ready to take any development project to the next level."
           />
         }
       >

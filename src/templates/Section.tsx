@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 type ISectionProps = {
   children: ReactNode;
@@ -11,7 +11,7 @@ const Section = (props: ISectionProps) => (
     className={`w-full text-white relative ${props.classNames || ''}`}
     id={props.id}
   >
-    <div className="max-w-screen-lg mx-auto px-5 sm:px-8 md:px-12">
+    <div className="max-w-5xl mx-auto px-5 sm:px-8 md:px-12">
       {props.children}
     </div>
   </section>

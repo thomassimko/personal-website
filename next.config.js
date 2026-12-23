@@ -1,14 +1,20 @@
-/* eslint-disable import/no-extraneous-dependencies */
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 });
 
-module.exports = withBundleAnalyzer({
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Emit a fully static site to `out/` on `next build`
+  // (replaces the old `next export` command, removed in Next.js 14).
+  output: 'export',
   poweredByHeader: false,
   trailingSlash: true,
-  basePath: '',
-  // The starter code load resources from `public` folder with `router.basePath` in React components.
-  // So, the source code is "basePath-ready".
-  // You can remove `basePath` if you don't need it.
   reactStrictMode: true,
-});
+  images: {
+    // The default next/image optimizer needs a server; static export
+    // must serve images as-is (or via a custom loader).
+    unoptimized: true,
+  },
+};
+
+module.exports = withBundleAnalyzer(nextConfig);
