@@ -29,17 +29,17 @@ const principles: Principle[] = [
   {
     icon: faChartLine,
     title: 'Frame the right problem',
-    body: 'I make decisions based on data. Analyzing and interpreting it first reduces development time and keeps the work aimed at what users actually need.',
+    body: 'I start with data. Understanding the problem first saves development time and keeps the work focused on what users need.',
   },
   {
     icon: faCheckDouble,
     title: 'Verify, don’t trust the output',
-    body: 'Whether the code came from a person or an agent, it earns its place through tests, types, review, and checking behavior in the browser — not vibes.',
+    body: 'Code earns its place through tests, types, review, and checking it in the browser — whether a person or an agent wrote it.',
   },
   {
     icon: faTree,
     title: 'Leave it better than you found it',
-    body: 'Inside and outside the workplace, clean up after yourself and others: clear, concise, maintainable code, and systems that fail visibly instead of silently.',
+    body: 'Clean up after yourself and others. Write clear, maintainable code, and build systems that fail visibly rather than silently.',
   },
 ];
 
@@ -54,25 +54,25 @@ const capabilities: Capability[] = [
   {
     icon: faChartLine,
     title: 'Data-heavy product engineering',
-    body: 'Dashboards, configurable workspaces, and large tables that help teams understand performance and decide what needs attention.',
+    body: 'Dashboards, configurable workspaces, and large tables that help teams understand performance and act on it.',
     items: ['React', 'TypeScript', 'Data visualization', 'Accessibility'],
   },
   {
     icon: faLayerGroup,
     title: 'APIs and data systems',
-    body: 'The systems behind the interface: GraphQL APIs, asynchronous jobs, persisted workflow state, and storage that stays consistent through migrations.',
+    body: 'GraphQL APIs, background jobs, and workflow state — plus storage that stays consistent through migrations.',
     items: ['GraphQL', 'Async jobs', 'Data correctness', 'Migrations'],
   },
   {
     icon: faRobot,
     title: 'AI product engineering',
-    body: 'Integrating generative AI into real applications — structured context, background generation, clear progress and failure states, and tests for how generated content reaches the UI.',
+    body: 'Generative AI in production: structured context, background generation, clear progress and failure states, and tests from model output to UI.',
     items: ['LLM features', 'Agent workflows', 'Failure states', 'Testing'],
   },
   {
     icon: faCode,
     title: 'Developer tooling and quality',
-    body: 'Component systems, code generators, and CI/CD that make other engineers faster — plus the profiling and review habits that keep claims honest.',
+    body: 'Component systems, code generators, and CI/CD that make other engineers faster, backed by profiling and honest measurement.',
     items: ['Design systems', 'Code generation', 'CI/CD', 'Performance'],
   },
 ];
@@ -102,12 +102,12 @@ const roles: Role[] = [
     dates: 'Apr 2024 — Present',
     location: 'Menlo Park, CA',
     summary:
-      'Building business workflow software that helps sales teams and managers track work, spot what needs attention, and understand performance.',
+      'Business workflow software for sales teams and managers: tracking work, surfacing what needs attention, and understanding performance.',
     highlights: [
-      'Interactive performance dashboards and configurable workspaces, with a GraphQL data layer simplified so related views share logic and compute data on demand.',
-      'Large-table usability and performance: loading UI code only when a view needs it, removing requests for information users never see, and verifying the information they rely on still appears.',
-      'Storage migration and data correctness: compatibility fixes for filtering and missing values, plus consistency checks that surface drift between old and new storage.',
-      'Generative AI writing workflows: structured context, background generation jobs, progress and failure states, and integration and end-to-end tests.',
+      'Performance dashboards and configurable workspaces, on a GraphQL data layer simplified so views share logic and fetch only what they need.',
+      'Faster, more usable large tables: load UI code only when a view needs it, drop requests for data nobody sees, and verify the data people rely on still shows up.',
+      'Storage migration and data correctness: fixes for filtering and missing-value edge cases, plus checks that catch drift between old and new storage.',
+      'Generative AI writing features: structured context, background generation, progress and failure states, and end-to-end tests.',
     ],
   },
   {
@@ -116,12 +116,12 @@ const roles: Role[] = [
     dates: 'Dec 2021 — Mar 2024',
     location: 'San Jose, CA',
     summary:
-      'Developer tooling and component systems for a global engineering organization.',
+      'Component systems and developer tooling used across the organization.',
     highlights: [
-      'Delivered high-quality, themeable React components consumed across the organization.',
-      'Engineered Nx code generators for automated boilerplate generation, streamlining development and eliminating repetitive tasks.',
-      'Revamped the GitHub Actions CI/CD pipeline, reducing build times by over 50% while improving code quality and security.',
-      'Removed redundant code and build processes, simplifying the architecture for efficiency and maintainability. Recipient of the “Rockstar Award.”',
+      'Built themeable React components used by teams across the organization.',
+      'Wrote Nx code generators that automate boilerplate and remove repetitive setup work.',
+      'Rebuilt the GitHub Actions CI/CD pipeline, cutting build times by over 50%.',
+      'Removed redundant code and build steps to simplify the architecture. Received the “Rockstar Award.”',
     ],
   },
   {
@@ -130,12 +130,12 @@ const roles: Role[] = [
     dates: 'Jul 2019 — Dec 2021',
     location: 'Mountain View, CA',
     summary:
-      'Full-stack product engineering, from Associate Software Engineer to Software Engineer.',
+      'Full-stack product work, growing from Associate Software Engineer to Software Engineer.',
     highlights: [
-      'Implemented frontend and backend systems in a cross-functional scrum team using AngularJS, Java Spring, Ionic, and MySQL.',
-      'Architected and developed in-app payment systems to achieve iOS App Store compliance.',
-      'Built workflows interfacing with Wistia and AWS APIs so contractors could upload, review, and publish videos in an internal content-management system.',
-      'Optimized pages for SEO and Google Lighthouse scores with schema metadata, faster page loads, and web accessibility standards.',
+      'Built frontend and backend features with AngularJS, Java Spring, Ionic, and MySQL.',
+      'Built the in-app payment system needed for iOS App Store compliance.',
+      'Built Wistia and AWS workflows so contractors could upload, review, and publish videos in an internal CMS.',
+      'Improved SEO, Lighthouse scores, page speed, and accessibility.',
     ],
   },
 ];
@@ -221,12 +221,12 @@ const Index = () => (
             I build tools that make complex business data usable.
           </p>
           <p className="mt-7 mb-9 max-w-2xl text-lg text-muted">
-            Seven-plus years across Meta, Cisco, and Study.com — dashboards and
-            data-heavy interfaces on the surface; GraphQL APIs, async jobs, and
-            data-correctness systems underneath. Lately my focus is reliable
-            agent workflows and good AI product engineering: integrating
-            generative AI into real applications, and using coding agents to
-            build them without giving up verification.
+            I&apos;m a software engineer with 7+ years at Meta, Cisco, and
+            Study.com. I build dashboards and data-heavy interfaces, and the
+            GraphQL APIs, background jobs, and data systems behind them. My
+            current focus is reliable agent workflows and good AI product
+            engineering — AI features in production, and agents in my own
+            workflow, with verification built in.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a
@@ -269,7 +269,7 @@ const Index = () => (
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           title="How I work"
-          kicker="The principles have not changed much since 2021. What they have to survive — agent-generated code, AI features in production — has."
+          kicker="Simple principles, tested daily by agent-generated code and AI features in production."
         />
         <div className="grid gap-6 md:grid-cols-3">
           {principles.map((principle) => (
@@ -321,19 +321,18 @@ const Index = () => (
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           title="Building with AI"
-          kicker="AI accelerates implementation. It does not transfer accountability. I work on both sides of that line: putting generative AI into products, and using agents to build software."
+          kicker="AI makes implementation faster. It doesn’t transfer accountability. I work on both sides: AI features in products, and agents in my workflow."
         />
         <div className="grid gap-6 md:grid-cols-2">
           <article className="rounded-2xl border border-line bg-gray-700 p-8">
             <h3 className="mb-3 text-xl font-semibold">AI in the product</h3>
             <p className="text-muted">
-              My AI product work is application engineering for LLM-generated
-              content: structuring the context a model receives, moving
-              generation into background jobs so the workflow stays responsive,
-              persisting progress and failure states, and testing the full path
-              from stored output to the UI. The interesting problems are
-              reliability problems — what the user sees when generation is slow,
-              wrong, or fails.
+              I build the application layer around LLM-generated content:
+              structured context for the model, generation in background jobs so
+              the UI stays responsive, saved progress and failure states, and
+              tests covering the path from stored output to the screen. Most of
+              the hard problems are reliability problems — what the user sees
+              when generation is slow, wrong, or fails.
             </p>
           </article>
           <article className="rounded-2xl border border-line bg-gray-700 p-8">
@@ -341,12 +340,11 @@ const Index = () => (
               Agents in the workflow
             </h3>
             <p className="text-muted">
-              I use Claude, ChatGPT Codex, Muse, and Gemini for code
-              investigation, implementation drafts, and independent review. I
-              break work into bounded tasks, compare reviewers’ findings, and
-              check recommendations against the code, the tests, and the running
-              UI. Agents let me investigate and review in parallel; scope and
-              shipping decisions stay human.
+              I use Claude, ChatGPT Codex, Muse, and Gemini to investigate code,
+              draft implementations, and review each other’s work. I keep tasks
+              bounded and check every recommendation against the code, the
+              tests, and the running UI. Agents work in parallel; scope and
+              shipping decisions stay mine.
             </p>
           </article>
         </div>
@@ -368,7 +366,7 @@ const Index = () => (
           ))}
         </ol>
         <p className="mt-10 max-w-3xl text-lg text-gray-300">
-          Heading into 2027, my focus is{' '}
+          Heading into 2027, I&apos;m focused on{' '}
           <strong className="font-semibold text-white">
             reliable agent workflows
           </strong>{' '}
@@ -376,8 +374,8 @@ const Index = () => (
           <strong className="font-semibold text-white">
             good AI product engineering
           </strong>{' '}
-          — systems where agents do real work, failures are visible, and
-          verification is built in rather than bolted on.
+          : agents doing real work, failures you can see, and verification built
+          in from the start.
         </p>
       </div>
     </section>
@@ -386,7 +384,7 @@ const Index = () => (
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           title="Experience"
-          kicker="Data-heavy products, developer tooling, and the systems underneath both."
+          kicker="Where I’ve worked, and what I built there."
         />
         <div className="grid gap-7">
           {roles.map((role) => (
@@ -432,9 +430,9 @@ const Index = () => (
           Let&apos;s build something.
         </h2>
         <p className="mt-3.5 mb-9 max-w-2xl text-muted">
-          I&apos;m happily building at Meta, and always interested in good
-          conversations about data-heavy products, developer tooling, and
-          reliable agent workflows. Interesting opportunities are welcome.
+          I&apos;m building at Meta and always up for a good conversation about
+          data-heavy products, developer tooling, or reliable agent workflows.
+          Interesting opportunities welcome.
         </p>
         <div className="flex flex-wrap items-center gap-4">
           <a
