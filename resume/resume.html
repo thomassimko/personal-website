@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thomas Simko — Resume</title>
+<style>
+  @page { size: Letter; margin: 0.45in 0.55in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: #1a2126; font-size: 9.2pt; line-height: 1.34; }
+  h1 { font-size: 21pt; margin: 0; letter-spacing: -0.01em; }
+  .headline { color: #0b75af; font-size: 11.5pt; font-weight: 600; margin: 2pt 0 6pt; }
+  .contact { color: #4a565e; font-size: 9.2pt; border-bottom: 2.5px solid #0d8bd1; padding-bottom: 9pt; }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.12em; color: #0b75af; margin: 10pt 0 4pt; }
+  .summary { margin: 0; }
+  .role { margin-bottom: 7pt; }
+  .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .role-title { font-weight: 700; font-size: 11pt; }
+  .dates { color: #4a565e; font-size: 9.2pt; white-space: nowrap; }
+  .location { color: #4a565e; font-size: 9.2pt; margin-bottom: 3pt; }
+  ul { margin: 3pt 0 0; padding-left: 14pt; }
+  li { margin-bottom: 1.8pt; }
+  .skills p { margin: 0 0 3pt; }
+  .skills strong { display: inline-block; min-width: 118pt; }
+</style>
+</head>
+<body>
+  <h1>Thomas Simko</h1>
+  <p class="headline">Software Engineer — data-heavy products, developer tooling, AI product engineering</p>
+  <p class="contact">San Francisco Bay Area · <a href="mailto:tjsimko@gmail.com">tjsimko@gmail.com</a> · <a href="https://thomassimko.com">thomassimko.com</a> · <a href="https://github.com/thomassimko">github.com/thomassimko</a> · <a href="https://www.linkedin.com/in/thomassimko">linkedin.com/in/thomassimko</a></p>
+
+  <h2>Summary</h2>
+  <p class="summary">Software engineer with 7+ years across Meta, Cisco, and Study.com, building tools that make complex business data usable. Current focus: reliable agent workflows and good AI product engineering — integrating generative AI into real applications and using coding agents (Claude, ChatGPT Codex, Muse, Gemini) for investigation, implementation, and independent review, verified with tests, review, and browser checks.</p>
+
+  <h2>Experience</h2>
+
+  <div class="role">
+    <div class="role-head"><span class="role-title">Software Engineer, Meta</span><span class="dates">Apr 2024 — Present</span></div>
+    <div class="location">Menlo Park, CA</div>
+    <ul>
+      <li>Build business workflow software helping sales teams and managers track work, spot what needs attention, and understand performance.</li>
+      <li>Interactive performance dashboards and configurable workspaces; simplified the GraphQL data layer so related views share logic and compute data on demand.</li>
+      <li>Improved large-table usability and performance by loading UI code only when a view needs it and removing requests for information users never see, verifying relied-upon information still appears.</li>
+      <li>Storage migration and data correctness: compatibility fixes for filtering and missing values, plus consistency checks that surface drift between old and new storage.</li>
+      <li>Generative AI writing workflows: structured context, background generation jobs, progress and failure states, and integration and end-to-end tests.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-head"><span class="role-title">Software Engineer, Cisco</span><span class="dates">Dec 2021 — Mar 2024</span></div>
+    <div class="location">San Jose, CA</div>
+    <ul>
+      <li>Delivered high-quality, themeable React components consumed across the organization, demonstrating technical leadership on a global team.</li>
+      <li>Engineered Nx code generators for automated boilerplate generation, streamlining development and eliminating repetitive tasks.</li>
+      <li>Revamped the GitHub Actions CI/CD pipeline, reducing build times by over 50% while improving code quality and security.</li>
+      <li>Removed redundant code and build processes, simplifying architecture for efficiency and maintainability; provided hands-on customer support across platforms and languages. Recipient of the “Rockstar Award.”</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-head"><span class="role-title">Software Engineer, Study.com</span><span class="dates">Jul 2019 — Dec 2021</span></div>
+    <div class="location">Mountain View, CA · Associate Software Engineer Jul 2019 — Oct 2020</div>
+    <ul>
+      <li>Implemented frontend and backend systems in a cross-functional scrum team using AngularJS, Java Spring, Ionic, and MySQL.</li>
+      <li>Architected and developed in-app payment systems to achieve iOS App Store compliance.</li>
+      <li>Built workflows interfacing with Wistia and AWS APIs for contractor video upload, review, and publishing in an internal CMS.</li>
+      <li>Optimized pages for SEO and Google Lighthouse scores with schema metadata, faster loads, and accessibility standards.</li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <p><strong>Product engineering</strong> React, TypeScript, Next.js, data visualization, accessibility</p>
+    <p><strong>APIs &amp; data</strong> GraphQL, asynchronous jobs, data correctness, storage migrations, MySQL, ElasticSearch</p>
+    <p><strong>AI engineering</strong> LLM feature integration, agent workflows, structured context, failure-state design, testing generated-content paths</p>
+    <p><strong>Tooling &amp; quality</strong> Design systems, Nx code generation, GitHub Actions CI/CD, profiling, code review</p>
+      </div>
+
+  <h2>Education</h2>
+  <p class="summary"><strong>California Polytechnic State University, San Luis Obispo</strong> — MS Computer Science; BS Software Engineering (2019). Earlier: DevOps and IT internships at MapR (2015–2017).</p>
+</body>
+</html>
