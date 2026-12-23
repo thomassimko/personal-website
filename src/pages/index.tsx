@@ -288,7 +288,14 @@ const Index = () => (
           ))}
         </div>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2">
+        <div className="mt-20 border-t border-line pt-14">
+          <h3 className="section-title text-3xl font-light">What I do</h3>
+          <p className="mt-3.5 mb-11 max-w-2xl text-muted">
+            Four areas I work in most, from the interface down to the systems
+            and tooling behind it.
+          </p>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2">
           {capabilities.map((capability) => (
             <article
               key={capability.title}
