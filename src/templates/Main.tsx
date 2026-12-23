@@ -8,7 +8,7 @@ type IMainProps = {
 const Main = (props: IMainProps) => (
   <>
     {props.meta}
-    <main>{props.children}</main>
+    {props.children}
   </>
 );
 

@@ -36,3 +36,7 @@ local
 
 # typescript
 *.tsbuildinfo
+
+# IDE
+/.idea
+*.iml

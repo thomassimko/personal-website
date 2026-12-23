@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "build-types": "tsc --noEmit --pretty",
     "prepare": "husky",
-    "deploy": "npm run build-prod && aws s3 sync out/ s3://thomassimko.com --delete && echo \"🚀  Deployed!\""
+    "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
