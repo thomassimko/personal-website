@@ -103,12 +103,13 @@ const roles: Role[] = [
     dates: 'Apr 2024 — Present',
     location: 'San Francisco Bay Area',
     summary:
-      'Business workflow software for sales teams and managers: tracking work, surfacing what needs attention, and understanding performance.',
+      'I build the tools sales teams and managers use to track opportunities, review performance, and decide where to focus — dashboards and tables on the surface, GraphQL APIs, background jobs, and data systems underneath.',
     highlights: [
-      'Performance dashboards and configurable workspaces, on a GraphQL data layer simplified so views share logic and fetch only what they need.',
-      'Faster, more usable large tables: load UI code only when a view needs it, drop requests for data nobody sees, and verify the data people rely on still shows up.',
-      'Storage migration and data correctness: fixes for filtering and missing-value edge cases, plus checks that catch drift between old and new storage.',
-      'Generative AI writing features: structured context, background generation, progress and failure states, and end-to-end tests.',
+      'Dashboards and configurable workspaces with trend charts, custom views, alerts, and progress tables, so teams can see performance at a glance and dig into what changed.',
+      'Simplified the GraphQL data layer behind those views: shared logic instead of duplicated queries, and data computed on demand instead of prepared up front for every screen.',
+      'Made large data tables faster to load and easier to use — split table-cell code so each view ships only the renderers it needs, and removed count queries for numbers the UI never displayed, verifying the counts people rely on still appeared.',
+      'Storage migration work: fixed filtering and missing-value mismatches between old and new storage, and built consistency checks that flag drift between the two before it becomes wrong data in the product.',
+      'Generative AI writing features in production: structured context for the model, generation in background jobs, clear progress and failure states in the UI, and tests covering the path from stored output to the screen.',
     ],
   },
   {
@@ -234,8 +235,8 @@ const Index = () => (
             Study.com. I build dashboards and data-heavy interfaces, and the
             GraphQL APIs, background jobs, and data systems behind them. My
             current focus is reliable agent workflows and good AI product
-            engineering — AI features in production, and agents in my own workflow,
-            with verification built in.
+            engineering — AI features in production, and agents in my own
+            workflow, with verification built in.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a
