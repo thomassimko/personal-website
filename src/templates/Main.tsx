@@ -6,11 +6,10 @@ type IMainProps = {
 };
 
 const Main = (props: IMainProps) => (
-  <div className="">
+  <>
     {props.meta}
-
-    <div className="text-xl content">{props.children}</div>
-  </div>
+    <main>{props.children}</main>
+  </>
 );
 
 export { Main };

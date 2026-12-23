@@ -1,24 +1,17 @@
 import Link from 'next/link';
 
 const Custom404 = () => (
-  <div className="text-center flex flex-col h-screen justify-center">
+  <div className="flex h-screen flex-col justify-center px-5 text-center">
     <div>
-      <h1
-        className="watermark text-gray-700 mb-6"
-        style={{ fontSize: 'max(min(220px, 25vw), 70px)' }}
-      >
+      <h1 className="watermark mb-6 text-[25vw] text-gray-700 sm:text-[220px]">
         404
       </h1>
-      <h2
-        className="mb-4 block"
-        style={{ fontSize: 'max(min(40px, 4vw), 20px)' }}
-      >
+      <h2 className="mb-8 text-2xl font-light sm:text-4xl">
         Sorry, we couldn&apos;t find what you&apos;re looking for
       </h2>
       <Link
         href="/"
-        className="blue-button"
-        style={{ fontSize: 'max(min(20px, 3vw), 14px)' }}
+        className="rounded-lg bg-primary-base px-6 py-3.5 font-semibold text-white hover:bg-primary-hover"
       >
         Home
       </Link>
