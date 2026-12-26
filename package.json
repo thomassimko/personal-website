@@ -8,7 +8,8 @@
     "lint": "eslint .",
     "build-types": "tsc --noEmit --pretty",
     "build-resume": "node scripts/build-resume.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "postbuild": "node scripts/csp-headers.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
