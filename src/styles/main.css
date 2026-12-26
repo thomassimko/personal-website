@@ -98,3 +98,30 @@ body {
   margin-left: 20px;
   vertical-align: middle;
 }
+
+.reveal {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+  }
+}
+
+/* Anchor targets clear the sticky nav. */
+section[id] {
+  scroll-margin-top: 96px;
+}

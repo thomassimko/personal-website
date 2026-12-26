@@ -6,13 +6,6 @@
     "location": "San Francisco Bay Area",
     "summary": "I build the tools sales teams and managers use to track opportunities, review performance, and decide where to focus — dashboards and tables on the surface, GraphQL APIs, background jobs, and data systems underneath.",
     "highlights": [
-      "Dashboards and configurable workspaces with trend charts, custom views, alerts, and progress tables, so teams can see performance at a glance and dig into what changed.",
-      "Simplified the GraphQL data layer behind those views: shared logic instead of duplicated queries, and data computed on demand instead of prepared up front for every screen.",
-      "Made large data tables faster to load and easier to use — split table-cell code so each view ships only the renderers it needs, and removed count queries for numbers the UI never displayed, verifying the counts people rely on still appeared.",
-      "Storage migration work: fixed filtering and missing-value mismatches between old and new storage, and built consistency checks that flag drift between the two before it becomes wrong data in the product.",
-      "Generative AI writing features in production: structured context for the model, generation in background jobs, clear progress and failure states in the UI, and tests covering the path from stored output to the screen."
-    ],
-    "resumeHighlights": [
       "Build the tools sales teams and managers use to track opportunities, review performance, and decide where to focus.",
       "Dashboards and configurable workspaces with trend charts, custom views, alerts, and progress tables; simplified the GraphQL data layer behind them so views share logic and compute data on demand.",
       "Made large data tables faster to load and easier to use: split table-cell code so each view ships only the renderers it needs, and removed count queries for numbers the UI never displayed, verifying relied-upon counts still appeared.",
@@ -27,12 +20,6 @@
     "location": "San Jose, CA",
     "summary": "Component systems and developer tooling used across the organization.",
     "highlights": [
-      "Built themeable React components used by teams across the organization.",
-      "Wrote Nx code generators that automate boilerplate and remove repetitive setup work.",
-      "Rebuilt the GitHub Actions CI/CD pipeline, cutting build times by over 50%.",
-      "Removed redundant code and build steps to simplify the architecture, and supported customers using the platform. Received the “Rockstar Award.”"
-    ],
-    "resumeHighlights": [
       "Built themeable React components used by teams across the organization.",
       "Wrote Nx code generators that automate boilerplate and remove repetitive setup work.",
       "Rebuilt the GitHub Actions CI/CD pipeline, cutting build times by over 50%.",

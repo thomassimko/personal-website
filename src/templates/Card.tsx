@@ -9,7 +9,7 @@ type ICardProps = {
 
 const Card = (props: ICardProps) => (
   <article
-    className={`rounded-2xl border border-line ${props.className ?? 'bg-card p-8'}`}
+    className={`rounded-2xl border border-line transition duration-300 hover:-translate-y-1 hover:border-border-strong ${props.className ?? 'bg-card p-8'}`}
   >
     {props.children}
   </article>

@@ -1,5 +1,5 @@
 import { faDownload, faEnvelope } from '@fortawesome/free-solid-svg-icons';
-import { Fragment } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 
 import {
   capabilities,
@@ -11,6 +11,7 @@ import { Meta } from '../layout/Meta';
 import { ButtonLink } from '../templates/ButtonLink';
 import { Card, IconTile } from '../templates/Card';
 import { Main } from '../templates/Main';
+import { Reveal } from '../templates/Reveal';
 import { Container, Section } from '../templates/Section';
 import { SectionHeading } from '../templates/SectionHeading';
 import { AppConfig } from '../utils/AppConfig';
@@ -22,57 +23,82 @@ const proofPoints = [
   { label: 'Education', value: 'MS CS, Cal Poly' },
 ];
 
-const Hero = () => (
-  <Container>
-    <header className="relative overflow-hidden py-14 sm:py-24">
-      <div
-        aria-hidden
-        className="watermark watermark-hero absolute top-8 -left-2.5 text-chip/60"
-      >
-        Software
-        <br />
-        Engineer
-      </div>
-      <div className="relative">
-        <p className="eyebrow text-sm font-semibold text-primary-light uppercase">
-          Software Engineer at Meta · San Francisco Bay Area
-        </p>
-        <h1 className="mt-4 text-5xl font-semibold tracking-tight sm:text-7xl">
-          Thomas Simko
-        </h1>
-        <p className="mt-3 max-w-3xl text-2xl font-light text-soft sm:text-[28px]">
-          I build tools that make complex business data usable.
-        </p>
-        <p className="mt-7 mb-9 max-w-2xl text-lg text-muted">
-          I&apos;m a software engineer with 7+ years across Meta, Cisco, and
-          Study.com. I build dashboards and data-heavy interfaces, and the
-          GraphQL APIs, background jobs, and data systems behind them. My
-          current focus is reliable agent workflows and good AI product
-          engineering — AI features in production, and agents in my own
-          workflow, with verification built in.
-        </p>
-        <div className="flex flex-wrap items-center gap-4">
-          <ButtonLink href="#experience">View experience</ButtonLink>
-          <ButtonLink
-            href={`mailto:${AppConfig.email}`}
-            variant="outline"
-            icon={faEnvelope}
-          >
-            Contact me
-          </ButtonLink>
+const Hero = () => {
+  const watermarkRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (watermarkRef.current) {
+          watermarkRef.current.style.transform = `translateY(${window.scrollY * 0.18}px)`;
+        }
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <Container>
+      <header className="relative overflow-hidden py-14 sm:py-24">
+        <div
+          ref={watermarkRef}
+          aria-hidden
+          className="watermark watermark-hero absolute top-8 -left-2.5 text-chip/60"
+        >
+          Software
+          <br />
+          Engineer
         </div>
-        <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-4">
-          {proofPoints.map((point) => (
-            <div key={point.label}>
-              <dt className="text-sm text-faint">{point.label}</dt>
-              <dd className="mt-1 font-semibold">{point.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </header>
-  </Container>
-);
+        <div className="relative">
+          <p className="eyebrow text-sm font-semibold text-primary-light uppercase">
+            Software Engineer at Meta · San Francisco Bay Area
+          </p>
+          <h1 className="mt-4 text-5xl font-semibold tracking-tight sm:text-7xl">
+            Thomas Simko
+          </h1>
+          <p className="mt-3 max-w-3xl text-2xl font-light text-soft sm:text-[28px]">
+            I build tools that make complex business data usable.
+          </p>
+          <p className="mt-7 mb-9 max-w-2xl text-lg text-muted">
+            I&apos;m a software engineer with 7+ years across Meta, Cisco, and
+            Study.com. I build dashboards and data-heavy interfaces, and the
+            GraphQL APIs, background jobs, and data systems behind them. My
+            current focus is reliable agent workflows and good AI product
+            engineering — AI features in production, and agents in my own
+            workflow, with verification built in.
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <ButtonLink href="#experience">View experience</ButtonLink>
+            <ButtonLink
+              href={`mailto:${AppConfig.email}`}
+              variant="outline"
+              icon={faEnvelope}
+            >
+              Contact me
+            </ButtonLink>
+          </div>
+          <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-4">
+            {proofPoints.map((point) => (
+              <div key={point.label}>
+                <dt className="text-sm text-faint">{point.label}</dt>
+                <dd className="mt-1 font-semibold">{point.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </header>
+    </Container>
+  );
+};
 
 const About = () => (
   <Section id="about" className="py-16 sm:py-21">
@@ -189,9 +215,7 @@ const Experience = () => (
     <div className="grid gap-x-12 sm:grid-cols-[180px_1fr]">
       {roles.map((role, index) => (
         <Fragment key={role.company}>
-          <p className="pt-1 font-semibold text-primary-light">
-            {role.dates}
-          </p>
+          <p className="pt-1 font-semibold text-primary-light">{role.dates}</p>
           <article
             className={`relative border-l-2 border-line pl-8 ${
               index < roles.length - 1 ? 'pb-12' : 'pb-2'
@@ -224,9 +248,8 @@ const Experience = () => (
     </div>
     <p className="mt-10 max-w-3xl text-muted">
       <strong className="font-semibold text-bright">Education:</strong> MS
-      Computer Science and BS Software Engineering, California Polytechnic
-      State University, San Luis Obispo. Earlier: DevOps and IT internships
-      at MapR.
+      Computer Science and BS Software Engineering, California Polytechnic State
+      University, San Luis Obispo. Earlier: DevOps and IT internships at MapR.
     </p>
   </Section>
 );
@@ -269,10 +292,18 @@ const Index = () => (
   >
     <Hero />
     <main id="main">
-      <About />
-      <BuildingWithAi />
-      <Experience />
-      <Contact />
+      <Reveal>
+        <About />
+      </Reveal>
+      <Reveal>
+        <BuildingWithAi />
+      </Reveal>
+      <Reveal>
+        <Experience />
+      </Reveal>
+      <Reveal>
+        <Contact />
+      </Reveal>
     </main>
   </Main>
 );
