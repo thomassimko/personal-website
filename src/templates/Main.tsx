@@ -14,7 +14,7 @@ type IMainProps = {
 };
 
 const navLinks = [
-  { label: 'About', href: '#about' },
+  { label: 'What I do', href: '#about' },
   { label: 'Building with AI', href: '#ai' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },

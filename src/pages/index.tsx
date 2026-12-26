@@ -3,7 +3,6 @@ import { Fragment, useEffect, useRef } from 'react';
 
 import {
   capabilities,
-  principles,
   roles,
   workflow,
 } from '../content/siteContent';
@@ -101,30 +100,13 @@ const Hero = () => {
   );
 };
 
-const About = () => (
+const WhatIDo = () => (
   <Section id="about" className="py-16 sm:py-21">
     <SectionHeading
-      title="How I work"
-      kicker="Simple principles, tested daily by agent-generated code and AI features in production."
+      title="What I do"
+      kicker="Three areas I work in most, from the interface down to the systems and tooling behind it. AI gets its own section below."
     />
     <div className="grid gap-6 md:grid-cols-3">
-      {principles.map((principle) => (
-        <Card key={principle.title}>
-          <IconTile icon={principle.icon} />
-          <h3 className="mb-2.5 text-lg font-semibold">{principle.title}</h3>
-          <p className="text-base text-muted">{principle.body}</p>
-        </Card>
-      ))}
-    </div>
-
-    <div className="mt-20 border-t border-line pt-14">
-      <SectionHeading
-        title="What I do"
-        titleClassName="text-3xl"
-        kicker="Four areas I work in most, from the interface down to the systems and tooling behind it."
-      />
-    </div>
-    <div className="grid gap-6 sm:grid-cols-2">
       {capabilities.map((capability) => (
         <Card key={capability.title} className="bg-surface p-8">
           <IconTile icon={capability.icon} />
@@ -294,7 +276,7 @@ const Index = () => (
     <Hero />
     <main id="main">
       <Reveal>
-        <About />
+        <WhatIDo />
       </Reveal>
       <Reveal>
         <BuildingWithAi />
