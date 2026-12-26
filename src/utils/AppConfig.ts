@@ -2,7 +2,7 @@
 // the Person schema, and the resume. Change them here only.
 export const AppConfig = {
   name: 'Thomas Simko',
-  email: 'tjsimko@gmail.com',
+  email: 'contact@thomassimko.com',
   githubUrl: 'https://github.com/thomassimko',
   linkedinUrl: 'https://www.linkedin.com/in/thomassimko',
   siteUrl: 'https://thomassimko.com/',
