@@ -45,8 +45,8 @@ export type ICapability = {
 export const capabilities: ICapability[] = [
   {
     icon: faChartLine,
-    title: 'Data-heavy product engineering',
-    body: 'Dashboards, configurable workspaces, and large tables that help teams understand performance and act on it.',
+    title: 'End-to-end product engineering',
+    body: 'Complete features from first sketch to shipped UI — interfaces, workflows, and the data-heavy surfaces (dashboards, workspaces, large tables) where they help.',
     items: ['React', 'TypeScript', 'Data visualization', 'Accessibility'],
   },
   {

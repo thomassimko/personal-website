@@ -52,7 +52,7 @@ const Hero = () => {
         <div
           ref={watermarkRef}
           aria-hidden
-          className="watermark watermark-hero absolute top-8 -left-2.5 text-chip/60"
+          className="watermark watermark-hero absolute top-8 left-1 text-chip/60"
         >
           Software
           <br />
@@ -60,21 +60,22 @@ const Hero = () => {
         </div>
         <div className="relative">
           <p className="eyebrow text-sm font-semibold text-primary-light uppercase">
-            Software Engineer at Meta · San Francisco Bay Area
+            Full-Stack Software Engineer at Meta · San Francisco Bay Area
           </p>
           <h1 className="mt-4 text-5xl font-semibold tracking-tight sm:text-7xl">
             Thomas Simko
           </h1>
           <p className="mt-3 max-w-3xl text-2xl font-light text-soft sm:text-[28px]">
-            I build tools that make complex business data usable.
+            I build end-to-end product experiences, with AI where it earns its place.
           </p>
           <p className="mt-7 mb-9 max-w-2xl text-lg text-muted">
-            I&apos;m a software engineer with 7+ years across Meta, Cisco, and
-            Study.com. I build dashboards and data-heavy interfaces, and the
-            GraphQL APIs, background jobs, and data systems behind them. My
-            current focus is reliable agent workflows and good AI product
-            engineering — AI features in production, and agents in my own
-            workflow, with verification built in.
+            I&apos;m a full-stack developer with 7+ years across Meta, Cisco,
+            and Study.com. I own features end to end — the interface people
+            use, the APIs and jobs behind it, and the data underneath — and I
+            use AI both in the product and in how I build it. Dashboards are
+            one surface I work on, not the whole job. My current focus is
+            reliable agent workflows and good AI product engineering, with
+            verification built in.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <ButtonLink href="#experience">View experience</ButtonLink>
@@ -285,7 +286,7 @@ const Index = () => (
     meta={
       <Meta
         title="Thomas Simko — Software Engineer"
-        description="Thomas Simko is a software engineer at Meta building tools that make complex business data usable, with a focus on reliable agent workflows and good AI product engineering."
+        description="Thomas Simko is a full-stack software engineer at Meta building end-to-end product experiences with AI, focused on reliable agent workflows and good AI product engineering."
         canonical={AppConfig.siteUrl}
       />
     }
