@@ -1,7 +1,8 @@
 # thomassimko.com
 
 Personal website for Thomas Simko. Next.js with a fully static export —
-`next build` writes plain HTML/CSS/JS to `out/`, which is synced to S3.
+`next build` writes plain HTML/CSS/JS to `out/`, hosted free on
+Cloudflare Pages.
 
 ## Develop
 
@@ -15,24 +16,32 @@ npm run dev
 ```bash
 npm run lint
 npm run build-types
-npm run build-prod   # static export to out/
+npm run build        # static export to out/
 ```
+
+CI runs the same three checks on every push and pull request.
+
+## Content
+
+Page copy lives in `src/content/siteContent.ts`; experience roles live
+in `src/content/roles.json`, shared with the resume so the two cannot
+drift. Identity details (name, email, profile URLs) live in
+`src/utils/AppConfig.ts`.
 
 ## Resume
 
-`public/assets/Resume.pdf` is generated from `resume/resume.html`.
-Print that file to PDF (Letter, default margins) — it is tuned to fit
-one page. Regenerate and replace the PDF whenever the HTML changes.
+`resume/resume.html` is generated — do not edit it directly:
+
+```bash
+npm run build-resume   # renders resume.html from roles.json
+```
+
+Then print `resume/resume.html` to PDF (Letter, default margins; it is
+tuned to fit one page) and replace `public/assets/Resume.pdf`.
 
 ## Deploy
 
-```bash
-npm run deploy
-```
-
-This builds, then syncs `out/` to `s3://thomassimko.com` with cache
-headers: hashed assets under `_next/static/` are immutable, everything
-else is `no-cache` so HTML never points at deleted chunks. Set
-`CLOUDFRONT_DISTRIBUTION_ID` to also invalidate the distribution after
-the sync. The script refuses to deploy a dirty working tree unless
-`ALLOW_DIRTY=1` is set.
+Cloudflare Pages is connected to this repository. Pushing to the
+production branch deploys automatically; other branches get preview
+deployments. Pages settings: build command `npm run build`, output
+directory `out`. There is no manual deploy step and no hosting bill.

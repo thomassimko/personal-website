@@ -4,13 +4,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build-stats": "ANALYZE=true next build",
-    "build-prod": "rimraf .next out && next build",
-    "clean": "rimraf .next out",
+    "clean": "rm -rf .next out",
     "lint": "eslint .",
     "build-types": "tsc --noEmit --pretty",
-    "prepare": "husky",
-    "deploy": "bash scripts/deploy.sh"
+    "build-resume": "node scripts/build-resume.mjs",
+    "prepare": "husky"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
@@ -26,17 +24,17 @@
     "node": ">=20.9.0"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "^16.5.3",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "eslint-plugin-unused-imports": "^4.4.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "rimraf": "^6.1.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   }

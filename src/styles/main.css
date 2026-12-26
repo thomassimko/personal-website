@@ -1,25 +1,29 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-gray-100: #f7fafc;
-  --color-gray-200: #d2d2d2;
-  --color-gray-300: #b4b4b4;
-  --color-gray-400: #cbd5e0;
-  --color-gray-500: #a0aec0;
-  --color-gray-600: #272e32;
-  --color-gray-700: #20272b;
-  --color-gray-800: #192024;
-  --color-gray-900: #151b1e;
+  /* Semantic tokens for the original 2021 palette. The old gray scale
+     was inverted (gray-400 lighter than gray-300), so names now say
+     what each color is for instead of implying a lightness order. */
+  --color-page: #151b1e;
+  --color-section: #192024;
+  --color-card: #20272b;
   --color-surface: #1b2226;
+  --color-chip: #272e32;
   --color-line: #2b353b;
+  --color-border-strong: #4a565e;
+  --color-faint: #a0aec0;
   --color-muted: #aeb9c0;
+  --color-body: #b4b4b4;
+  --color-soft: #cbd5e0;
+  --color-bright: #d2d2d2;
+  --color-heading: #f7fafc;
   --color-primary-base: #0d8bd1;
   --color-primary-hover: #0b75af;
   --color-primary-dark: #095f8c;
-  --color-border-strong: #4a565e;
   --color-primary-light: #35a7e8;
 
-  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans:
+    var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 html {
@@ -33,7 +37,7 @@ html {
 }
 
 body {
-  background-color: var(--color-gray-900);
+  background-color: var(--color-page);
   color: #e8edef;
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -50,6 +54,10 @@ body {
   color: white;
 }
 
+.eyebrow {
+  letter-spacing: 0.18em;
+}
+
 .watermark {
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -58,6 +66,26 @@ body {
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
+}
+
+.watermark-hero {
+  font-size: 76px;
+}
+
+@media (min-width: 640px) {
+  .watermark-hero {
+    font-size: 150px;
+  }
+}
+
+.watermark-404 {
+  font-size: 25vw;
+}
+
+@media (min-width: 640px) {
+  .watermark-404 {
+    font-size: 220px;
+  }
 }
 
 .section-title::after {

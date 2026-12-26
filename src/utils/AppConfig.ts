@@ -1,7 +1,12 @@
+// Single source of truth for identity details used across the site,
+// the Person schema, and the resume. Change them here only.
 export const AppConfig = {
-  site_name: 'Thomas Simko',
-  title: 'Thomas Simko',
-  description:
-    'Thomas Simko is a software engineer at Meta building tools that make complex business data usable.',
-  locale: 'en_US',
+  name: 'Thomas Simko',
+  email: 'tjsimko@gmail.com',
+  githubUrl: 'https://github.com/thomassimko',
+  linkedinUrl: 'https://www.linkedin.com/in/thomassimko',
+  siteUrl: 'https://thomassimko.com/',
+  // BCP 47 tag for <html lang>; og:locale wants the underscore form.
+  locale: 'en',
+  ogLocale: 'en_US',
 };

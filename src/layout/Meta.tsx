@@ -5,18 +5,15 @@ import { AppConfig } from '../utils/AppConfig';
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Thomas Simko',
-  url: 'https://thomassimko.com/',
+  name: AppConfig.name,
+  url: AppConfig.siteUrl,
   jobTitle: 'Software Engineer',
   worksFor: { '@type': 'Organization', name: 'Meta' },
   alumniOf: {
     '@type': 'CollegeOrUniversity',
     name: 'California Polytechnic State University, San Luis Obispo',
   },
-  sameAs: [
-    'https://github.com/thomassimko',
-    'https://www.linkedin.com/in/thomassimko',
-  ],
+  sameAs: [AppConfig.githubUrl, AppConfig.linkedinUrl],
 };
 
 type IMetaProps = {
@@ -50,17 +47,13 @@ const Meta = (props: IMetaProps) => (
     )}
     <meta
       property="og:image"
-      content="https://thomassimko.com/og-image.png"
+      content={`${AppConfig.siteUrl}og-image.png`}
       key="og:image"
     />
     <meta property="og:image:width" content="1200" key="og:image:width" />
     <meta property="og:image:height" content="630" key="og:image:height" />
-    <meta property="og:locale" content={AppConfig.locale} key="og:locale" />
-    <meta
-      property="og:site_name"
-      content={AppConfig.site_name}
-      key="og:site_name"
-    />
+    <meta property="og:locale" content={AppConfig.ogLocale} key="og:locale" />
+    <meta property="og:site_name" content={AppConfig.name} key="og:site_name" />
     <meta property="og:type" content="website" key="og:type" />
     <meta
       name="twitter:card"
@@ -75,7 +68,7 @@ const Meta = (props: IMetaProps) => (
     />
     <meta
       name="twitter:image"
-      content="https://thomassimko.com/og-image.png"
+      content={`${AppConfig.siteUrl}og-image.png`}
       key="twitter:image"
     />
     <link rel="manifest" href="/manifest.webmanifest" key="manifest" />
