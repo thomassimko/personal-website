@@ -1,234 +1,294 @@
-import {
-  faAngular,
-  faGithub,
-  faJava,
-  faLinkedin,
-  faPython,
-  faReact,
-} from '@fortawesome/free-brands-svg-icons';
-import {
-  faCode,
-  faDownload,
-  faEnvelope,
-  faTree,
-  faUsers,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Link } from 'react-scroll';
+import { faDownload, faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { Fragment, useEffect, useRef } from 'react';
 
+import {
+  capabilities,
+  roles,
+  workflow,
+} from '../content/siteContent';
 import { Meta } from '../layout/Meta';
-import { AboutBlock } from '../templates/AboutBlock';
-import { IconWithText } from '../templates/IconWithText';
+import { ButtonLink } from '../templates/ButtonLink';
+import { Card, IconTile } from '../templates/Card';
 import { Main } from '../templates/Main';
-import { ProjectItem } from '../templates/ProjectItem';
-import { Section } from '../templates/Section';
-import { TechnologyStack } from '../templates/TechnologyStack';
+import { Reveal } from '../templates/Reveal';
+import { Container, Section } from '../templates/Section';
+import { SectionHeading } from '../templates/SectionHeading';
+import { AppConfig } from '../utils/AppConfig';
 
-const Index = () => {
-  const GithubButton = (
-    <a
-      className="white-button text-2xl"
-      target="_blank"
-      href="https://github.com/thomassimko"
-      aria-label="Github profile"
-      rel="noreferrer"
-    >
-      <IconWithText icon={faGithub} />
-    </a>
-  );
-  const LinkedInButton = (
-    <a
-      className="white-button text-2xl"
-      target="_blank"
-      href="https://www.linkedin.com/in/thomas-simko-0b2491b6/"
-      aria-label="LinkedIn profile"
-      rel="noreferrer"
-    >
-      <IconWithText icon={faLinkedin} />
-    </a>
-  );
+const proofPoints = [
+  { label: 'Experience', value: '7+ years' },
+  { label: 'Currently', value: 'Meta' },
+  { label: 'Previously', value: 'Cisco · Study.com' },
+  { label: 'Education', value: 'MS CS, Cal Poly' },
+];
+
+const Hero = () => {
+  const watermarkRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (watermarkRef.current) {
+          watermarkRef.current.style.transform = `translateY(${window.scrollY * 0.18}px)`;
+        }
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
-    <>
-      <Main
-        meta={
-          <Meta
-            title="Thomas Simko"
-            description="Next js Boilerplate is the perfect starter code for your project. Build your React application with the Next.js framework."
-          />
-        }
-      >
-        <nav className="grid grid-flow-col auto-cols-min gap-8 p-4 py-8 md:px-12 text-2xl">
-          {GithubButton}
-          {LinkedInButton}
-        </nav>
-        <Section classNames="pb-40 header">
-          <h4
-            className="text-gray-700 absolute watermark"
-            style={{
-              top: 'calc(100px + 2vw)',
-              marginLeft: '-3.8vw',
-              maxWidth: 'calc(100vw + 3.8vw)',
-            }}
-          >
-            Software Engineer
-          </h4>
-          <header className="relative">
-            <h1>Thomas Simko</h1>
-            <h2>Full-stack Developer</h2>
-            <div className="flex text-base pt-12 text-lg">
-              <Link className="blue-button" to="projects" duration={500} smooth>
-                View Portfolio
-              </Link>
-              <a
-                className="ml-6 white-button flex items-center whitespace-nowrap"
-                href="mailto:tjsimko@gmail.com"
-              >
-                <FontAwesomeIcon
-                  icon={faEnvelope}
-                  aria-hidden
-                  className="mr-2"
-                />
-                Contact Me
-              </a>
-            </div>
-          </header>
-        </Section>
-        <Section classNames="">
-          <h3>About Me</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-24 my-12 ml-16 md:ml-0">
-            <AboutBlock
-              title="Fast-paced, data-driven development"
-              iconProp={faCode}
+    <Container>
+      <header className="relative overflow-hidden py-14 sm:py-24">
+        <div
+          ref={watermarkRef}
+          aria-hidden
+          className="watermark watermark-hero absolute top-8 left-1 text-chip/60"
+        >
+          Software
+          <br />
+          Engineer
+        </div>
+        <div className="relative">
+          <p className="eyebrow text-sm font-semibold text-primary-light uppercase">
+            Full-Stack Software Engineer at Meta · San Francisco Bay Area
+          </p>
+          <h1 className="mt-4 text-5xl font-semibold tracking-tight sm:text-7xl">
+            Thomas Simko
+          </h1>
+          <p className="mt-3 max-w-3xl text-2xl font-light text-soft sm:text-[28px]">
+            I build end-to-end product experiences, with AI where it earns its place.
+          </p>
+          <p className="mt-7 mb-9 max-w-2xl text-lg text-muted">
+            I&apos;m a full-stack developer with 7+ years across Meta, Cisco,
+            and Study.com. I own features end to end — the interface people
+            use, the APIs and jobs behind it, and the data underneath — and I
+            use AI both in the product and in how I build it. Dashboards are
+            one surface I work on, not the whole job. My current focus is
+            reliable agent workflows and good AI product engineering, with
+            verification built in.
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <ButtonLink href="#experience">View experience</ButtonLink>
+            <ButtonLink
+              href={`mailto:${AppConfig.email}`}
+              variant="outline"
+              icon={faEnvelope}
             >
-              I make decisions as a programmer based on data. By analyzing and
-              interpreting data, I can reduce development time and boost user
-              satisfaction.
-            </AboutBlock>
-            <AboutBlock
-              title="Collaborate and embrace feedback"
-              iconProp={faUsers}
-            >
-              As a member of a scrum team, I practice open communication,
-              empathy, and a positive attitude. I also value feedback from my
-              teammates.
-            </AboutBlock>
-            <AboutBlock
-              title="Leave it better than you found it"
-              iconProp={faTree}
-            >
-              Inside and outside the workplace, it&apos;s important to clean up
-              after yourself and others. As a software engineer, this means
-              composing clear, concise, and maintainable code.
-            </AboutBlock>
+              Contact me
+            </ButtonLink>
           </div>
-        </Section>
-        <Section classNames="bg-gray-700">
-          <h4
-            className="text-gray-600 absolute watermark"
-            style={{
-              top: '50px',
-              marginLeft: '37vw',
-              maxWidth: 'calc(100vw - 37vw)',
-            }}
-          >
-            Skills
-          </h4>
-          <div className="relative py-36">
-            <h3>Technologies</h3>
-            <p className="text-gray-300 max-w-md text-base">
-              As a full-stack engineer, I get to work with a variety of
-              technologies. I love learning new languages and frameworks, such
-              as the ones listed below.
-            </p>
-            <div className="grid auto-cols-min grid-flow-col grid-rows-2 sm:grid-rows-1 gap-3 justify-between mt-12">
-              <TechnologyStack title="React" iconProp={faReact} />
-              <TechnologyStack title="AngularJS" iconProp={faAngular} />
-              <TechnologyStack title="Java" iconProp={faJava} />
-              <TechnologyStack title="Python" iconProp={faPython} />
-              <TechnologyStack
-                title="Firebase"
-                image="/assets/images/Firebase.svg"
-              />
-              <TechnologyStack title="MySQL" image="/assets/images/MySQL.svg" />
-            </div>
-          </div>
-        </Section>
-        <Section id="projects">
-          <div className="relative py-36">
-            <h3>Projects</h3>
-            <ProjectItem
-              title="Movie Renamer"
-              image="/assets/images/MovieRenamer.png"
-              description="As a side project, I'm developing an application that renames movie files to user defined
-              formats. The program watches a directory and if the name-matching algorithm meets a confidence threshold,
-              it renames the files. The algorithm uses fuzzy matching in ElasticSearch with data seeded from The
-              Movie Database API that is indexed using a Python script."
-              technologies={[
-                'React',
-                'Electron',
-                'ElasticSearch',
-                'Tailwind',
-                'Typescript',
-              ]}
-            />
-            <ProjectItem
-              title="Sensor App"
-              image="/assets/images/sensor-app.png"
-              description="I developed a cross-platform mobile app using Ionic that subscribes to real-time updates from a
-                variety of Arduino-powered sensors. The sensors post their data to Google Firestore, and the app automatically
-                updates with new data. If a certain threshold is met, the app users can be notified."
-              technologies={['React', 'Ionic', 'Firestore', 'Typescript']}
-            />
-            <ProjectItem
-              title="Tele-operated Strawberry Harvester"
-              image="/assets/images/quickpick-heatmap.png"
-              description="In collaboration with the California Strawberry Commission, I served as the front-end
-              technical lead to develop a platform to improve strawberry production through remote operation
-              of strawberry harvesters and analysis of the farm’s data. This project allowed users to control a robot
-              to pick strawberries or classify strawberries as potentially diseased, providing the farm owner a heat
-              map of infestations. The MQTT protocol was used to stream commands to a RaspberryPi-powered robot,
-              which streamed a live video feed back to the browser."
-              technologies={['React', 'AWS', 'Java Spring', 'Typescript']}
-            />
-            <ProjectItem
-              title="Cloneless: Code Clone Detection via Program Dependence Graphs with Relaxed Constraints"
-              image="/assets/images/pdg.png"
-              description="Code clones are pieces of code that have the same functionality. While some clones may
-              structurally match one another, others may look drastically different. The inclusion of code clones
-              clutters a code base, leading to increased costs through maintenance. While manual clone identification may be
-              more accurate than automated detection, it is infeasible due to the extensive size of many code
-              bases. This thesis outlines a method of detecting clones using a program dependence
-              graph and subgraph isomorphism to identify similar subgraphs, ultimately illuminating clones."
-              technologies={['Java', 'CLI']}
-            />
-          </div>
-        </Section>
-        <Section classNames="bg-gray-900">
-          <div className="footer grid gap-8 py-6 md:py-10">
-            <a
-              className="white-button"
-              href="/assets/Resume.pdf"
-              download="Thomas_Simko_Resume.pdf"
-            >
-              <IconWithText icon={faDownload} buttonText="Download Resume" />
-            </a>
-            <a
-              className="white-button text-2xl"
-              target="_blank"
-              href="mailto:tjsimko@gmail.com"
-              aria-label="Mail to tjsimko@gmail.com"
-              rel="noreferrer"
-            >
-              <IconWithText icon={faEnvelope} />
-            </a>
-            {GithubButton}
-            {LinkedInButton}
-          </div>
-        </Section>
-      </Main>
-    </>
+          <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-4">
+            {proofPoints.map((point) => (
+              <div key={point.label}>
+                <dt className="text-sm text-faint">{point.label}</dt>
+                <dd className="mt-1 font-semibold">{point.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </header>
+    </Container>
   );
 };
+
+const WhatIDo = () => (
+  <Section id="about" className="py-16 sm:py-21">
+    <SectionHeading
+      title="What I do"
+      kicker="Three areas I work in most, from the interface down to the systems and tooling behind it. AI gets its own section below."
+    />
+    <div className="grid gap-6 md:grid-cols-3">
+      {capabilities.map((capability) => (
+        <Card key={capability.title} className="bg-surface p-8">
+          <IconTile icon={capability.icon} />
+          <h3 className="mb-2.5 text-lg font-semibold">{capability.title}</h3>
+          <p className="mb-5 text-base text-muted">{capability.body}</p>
+          <ul className="flex flex-wrap gap-2">
+            {capability.items.map((item) => (
+              <li
+                key={item}
+                className="rounded-full bg-primary-base/15 px-3 py-1 text-sm text-primary-light"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ))}
+    </div>
+  </Section>
+);
+
+const BuildingWithAi = () => (
+  <Section id="ai" className="bg-section py-16 sm:py-21">
+    <SectionHeading
+      title="Building with AI"
+      kicker="AI makes implementation faster. It doesn’t transfer accountability. I work on both sides: AI features in products, and agents in my workflow."
+    />
+    <div className="grid gap-6 md:grid-cols-2">
+      <Card>
+        <h3 className="mb-3 text-xl font-semibold">AI in the product</h3>
+        <p className="text-muted">
+          I build the application layer around LLM-generated content: structured
+          context for the model, generation in background jobs so the UI stays
+          responsive, saved progress and failure states, and tests covering the
+          path from stored output to the screen. Most of the hard problems are
+          reliability problems — what the user sees when generation is slow,
+          wrong, or fails.
+        </p>
+      </Card>
+      <Card>
+        <h3 className="mb-3 text-xl font-semibold">Agents in the workflow</h3>
+        <p className="text-muted">
+          I use Claude, ChatGPT Codex, Muse, and Gemini to investigate code,
+          draft implementations, and review each other’s work. I keep tasks
+          bounded and check every recommendation against the code, the tests,
+          and the running UI. Agents work in parallel; scope and shipping
+          decisions stay mine.
+        </p>
+      </Card>
+    </div>
+    <ol
+      className="mt-10 flex flex-wrap items-center gap-3"
+      aria-label="Workflow"
+    >
+      {workflow.map((step, index) => (
+        <li key={step} className="flex items-center gap-3">
+          <span className="rounded-full border border-chip bg-surface px-5 py-2.5 font-medium text-bright">
+            {step}
+          </span>
+          {index < workflow.length - 1 && (
+            <span aria-hidden className="text-primary-light">
+              →
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+    <p className="mt-10 max-w-3xl text-lg text-body">
+      Heading into 2027, I&apos;m focused on{' '}
+      <strong className="font-semibold text-white">
+        reliable agent workflows
+      </strong>{' '}
+      and{' '}
+      <strong className="font-semibold text-white">
+        good AI product engineering
+      </strong>
+      : agents doing real work, failures you can see, and verification built in
+      from the start.
+    </p>
+  </Section>
+);
+
+const Experience = () => (
+  <Section id="experience" className="py-16 sm:py-21">
+    <SectionHeading
+      title="Experience"
+      kicker="Where I’ve worked, and what I built there."
+    />
+    <div className="grid gap-x-12 sm:grid-cols-[180px_1fr]">
+      {roles.map((role, index) => (
+        <Fragment key={role.company}>
+          <p className="pt-1 font-semibold text-primary-light">{role.dates}</p>
+          <article
+            className={`relative border-l-2 border-line pl-8 ${
+              index < roles.length - 1 ? 'pb-12' : 'pb-2'
+            }`}
+          >
+            <span
+              aria-hidden
+              className={`absolute top-2 -left-[7px] h-3 w-3 rounded-full ${
+                index === 0 ? 'bg-primary-base' : 'bg-border-strong'
+              }`}
+            />
+            <h3 className="text-2xl font-semibold">
+              {role.title} · {role.company}
+            </h3>
+            <p className="mt-1 text-sm text-faint">{role.location}</p>
+            <p className="mt-4 max-w-3xl text-muted">{role.summary}</p>
+            <ul className="mt-5 grid max-w-4xl gap-3">
+              {role.highlights.map((highlight) => (
+                <li key={highlight} className="flex gap-3 text-muted">
+                  <span aria-hidden className="mt-1 text-primary-light">
+                    ▸
+                  </span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </Fragment>
+      ))}
+    </div>
+    <p className="mt-10 max-w-3xl text-muted">
+      <strong className="font-semibold text-bright">Education:</strong> MS
+      Computer Science and BS Software Engineering, California Polytechnic State
+      University, San Luis Obispo. Earlier: DevOps and IT internships at MapR.
+    </p>
+  </Section>
+);
+
+const Contact = () => (
+  <Section id="contact" className="bg-section py-16 sm:py-21">
+    <h2 className="section-title text-4xl font-light sm:text-5xl">
+      Let&apos;s build something.
+    </h2>
+    <p className="mt-3.5 mb-9 max-w-2xl text-muted">
+      I&apos;m building at Meta and always up for a good conversation about
+      data-heavy products, developer tooling, or reliable agent workflows.
+      Interesting opportunities welcome.
+    </p>
+    <div className="flex flex-wrap items-center gap-4">
+      <ButtonLink href={`mailto:${AppConfig.email}`} icon={faEnvelope}>
+        {AppConfig.email}
+      </ButtonLink>
+      <ButtonLink
+        href="/assets/Resume.pdf"
+        variant="outline"
+        icon={faDownload}
+        download="Thomas_Simko_Resume.pdf"
+      >
+        Download resume
+      </ButtonLink>
+    </div>
+  </Section>
+);
+
+const Index = () => (
+  <Main
+    meta={
+      <Meta
+        title="Thomas Simko — Software Engineer"
+        description="Thomas Simko is a full-stack software engineer at Meta building end-to-end product experiences with AI, focused on reliable agent workflows and good AI product engineering."
+        canonical={AppConfig.siteUrl}
+      />
+    }
+  >
+    <Hero />
+    <main id="main">
+      <Reveal>
+        <WhatIDo />
+      </Reveal>
+      <Reveal>
+        <BuildingWithAi />
+      </Reveal>
+      <Reveal>
+        <Experience />
+      </Reveal>
+      <Reveal>
+        <Contact />
+      </Reveal>
+    </main>
+  </Main>
+);
 
 export default Index;

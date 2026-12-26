@@ -1,8 +1,7 @@
-import Document, { Html, Head, Main, NextScript } from 'next/document';
+import Document, { Head, Html, Main, NextScript } from 'next/document';
 
 import { AppConfig } from '../utils/AppConfig';
 
-// Need to create a custom _document because i18n support is not compatible with `next export`.
 class MyDocument extends Document {
   render() {
     return (
@@ -10,7 +9,7 @@ class MyDocument extends Document {
         <Head>
           <meta name="color-scheme" content="dark" />
         </Head>
-        <body className="antialiased w-full min-h-screen text-white bg-gray-800 overflow-x-hidden relative">
+        <body className="min-h-screen w-full overflow-x-hidden bg-page text-heading antialiased">
           <Main />
           <NextScript />
         </body>

@@ -33,3 +33,10 @@ local
 
 # vercel
 .vercel
+
+# typescript
+*.tsbuildinfo
+
+# IDE
+/.idea
+*.iml

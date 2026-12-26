@@ -1,0 +1,42 @@
+[
+  {
+    "company": "Meta",
+    "title": "Software Engineer",
+    "dates": "Apr 2024 — Present",
+    "location": "San Francisco Bay Area",
+    "summary": "I build the tools sales teams and managers use to track opportunities, review performance, and decide where to focus — dashboards and tables on the surface, GraphQL APIs, background jobs, and data systems underneath.",
+    "highlights": [
+      "Build the tools sales teams and managers use to track opportunities, review performance, and decide where to focus.",
+      "Dashboards and configurable workspaces with trend charts, custom views, alerts, and progress tables; simplified the GraphQL data layer behind them so views share logic and compute data on demand.",
+      "Made large data tables faster to load and easier to use: split table-cell code so each view ships only the renderers it needs, and removed count queries for numbers the UI never displayed, verifying relied-upon counts still appeared.",
+      "Storage migration: fixed filtering and missing-value mismatches between old and new storage, and built consistency checks that flag drift before it becomes wrong data in the product.",
+      "Generative AI writing features in production: structured context for the model, background generation jobs, progress and failure states in the UI, and tests from stored output to the screen."
+    ]
+  },
+  {
+    "company": "Cisco",
+    "title": "Software Engineer",
+    "dates": "Dec 2021 — Mar 2024",
+    "location": "San Jose, CA",
+    "summary": "Component systems and developer tooling used across the organization.",
+    "highlights": [
+      "Built themeable React components used by teams across the organization.",
+      "Wrote Nx code generators that automate boilerplate and remove repetitive setup work.",
+      "Rebuilt the GitHub Actions CI/CD pipeline, cutting build times by over 50%.",
+      "Removed redundant code and build steps to simplify the architecture; supported customers across platforms and languages. Received the “Rockstar Award.”"
+    ]
+  },
+  {
+    "company": "Study.com",
+    "title": "Software Engineer",
+    "dates": "Jul 2019 — Dec 2021",
+    "location": "Mountain View, CA · Associate Software Engineer Jul 2019 — Oct 2020",
+    "summary": "Full-stack product work, growing from Associate Software Engineer to Software Engineer.",
+    "highlights": [
+      "Built frontend and backend features with AngularJS, Java Spring, Ionic, and MySQL.",
+      "Built the in-app payment system needed for iOS App Store compliance.",
+      "Built Wistia and AWS workflows so contractors could upload, review, and publish videos in an internal CMS.",
+      "Improved SEO, Lighthouse scores, page speed, and accessibility."
+    ]
+  }
+]

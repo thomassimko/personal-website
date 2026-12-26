@@ -1,0 +1,12 @@
+{
+  // Static site on Cloudflare Workers (static assets). Cloudflare merged
+  // Pages into Workers; this replaces the old Pages project settings:
+  // build `npm run build`, output directory `out`.
+  // `public/_headers` (security headers + CSP) is honored from the assets.
+  "name": "personal-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
