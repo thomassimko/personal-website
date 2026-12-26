@@ -1,4 +1,5 @@
 import { faDownload, faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { Fragment } from 'react';
 
 import {
   capabilities,
@@ -185,36 +186,47 @@ const Experience = () => (
       title="Experience"
       kicker="Where I’ve worked, and what I built there."
     />
-    <div className="grid gap-7">
-      {roles.map((role) => (
-        <Card key={role.company} className="bg-surface p-7 sm:p-9">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
+    <div className="grid gap-x-12 sm:grid-cols-[180px_1fr]">
+      {roles.map((role, index) => (
+        <Fragment key={role.company}>
+          <p className="pt-1 font-semibold text-primary-light">
+            {role.dates}
+          </p>
+          <article
+            className={`relative border-l-2 border-line pl-8 ${
+              index < roles.length - 1 ? 'pb-12' : 'pb-2'
+            }`}
+          >
+            <span
+              aria-hidden
+              className={`absolute top-2 -left-[7px] h-3 w-3 rounded-full ${
+                index === 0 ? 'bg-primary-base' : 'bg-border-strong'
+              }`}
+            />
             <h3 className="text-2xl font-semibold">
               {role.title} · {role.company}
             </h3>
-            <p className="text-sm font-medium text-primary-light">
-              {role.dates}
-            </p>
-          </div>
-          <p className="mt-1 text-sm text-faint">{role.location}</p>
-          <p className="mt-4 max-w-3xl text-muted">{role.summary}</p>
-          <ul className="mt-5 grid max-w-4xl gap-3">
-            {role.highlights.map((highlight) => (
-              <li key={highlight} className="flex gap-3 text-muted">
-                <span aria-hidden className="mt-1 text-primary-light">
-                  ▸
-                </span>
-                <span>{highlight}</span>
-              </li>
-            ))}
-          </ul>
-        </Card>
+            <p className="mt-1 text-sm text-faint">{role.location}</p>
+            <p className="mt-4 max-w-3xl text-muted">{role.summary}</p>
+            <ul className="mt-5 grid max-w-4xl gap-3">
+              {role.highlights.map((highlight) => (
+                <li key={highlight} className="flex gap-3 text-muted">
+                  <span aria-hidden className="mt-1 text-primary-light">
+                    ▸
+                  </span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </Fragment>
       ))}
     </div>
     <p className="mt-10 max-w-3xl text-muted">
       <strong className="font-semibold text-bright">Education:</strong> MS
-      Computer Science and BS Software Engineering, California Polytechnic State
-      University, San Luis Obispo. Earlier: DevOps and IT internships at MapR.
+      Computer Science and BS Software Engineering, California Polytechnic
+      State University, San Luis Obispo. Earlier: DevOps and IT internships
+      at MapR.
     </p>
   </Section>
 );

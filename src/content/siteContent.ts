@@ -3,6 +3,7 @@ import {
   faChartLine,
   faCheckDouble,
   faCode,
+  faCrosshairs,
   faLayerGroup,
   faRobot,
   faTree,
@@ -18,7 +19,7 @@ export type IPrinciple = {
 
 export const principles: IPrinciple[] = [
   {
-    icon: faChartLine,
+    icon: faCrosshairs,
     title: 'Frame the right problem',
     body: 'I start with data. Understanding the problem first saves development time and keeps the work focused on what users need.',
   },
