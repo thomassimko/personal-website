@@ -69,12 +69,13 @@ const Hero = () => {
           </p>
           <p className="mt-7 mb-9 max-w-2xl text-lg text-muted">
             I&apos;m a full-stack developer with 7+ years across Meta, Cisco,
-            and Study.com. I own features end to end — the interface people
-            use, the APIs and jobs behind it, and the data underneath — and I
-            use AI both in the product and in how I build it. Dashboards are
-            one surface I work on, not the whole job. My current focus is
-            reliable agent workflows and good AI product engineering, with
-            verification built in.
+            and Study.com. At Meta I build software that helps sales teams
+            track opportunities and act on recommendations — I own features
+            end to end, from the interface people use to the APIs, jobs, and
+            data underneath, and I use AI both in the product and in how I
+            build it. Dashboards are one surface I work on, not the whole
+            job. My current focus is reliable agent workflows and good AI
+            product engineering, with verification built in.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <ButtonLink href="#experience">View experience</ButtonLink>
@@ -138,12 +139,14 @@ const BuildingWithAi = () => (
       <Card>
         <h3 className="mb-3 text-xl font-semibold">AI in the product</h3>
         <p className="text-muted">
-          I build the application layer around LLM-generated content: structured
-          context for the model, generation in background jobs so the UI stays
-          responsive, saved progress and failure states, and tests covering the
-          path from stored output to the screen. Most of the hard problems are
-          reliability problems — what the user sees when generation is slow,
-          wrong, or fails.
+          I work on both sides of AI integration. I built an MCP tool that
+          lets an AI assistant retrieve structured application data through an
+          existing API, and the application layer around AI-generated writing:
+          structured context for the model, generation in background jobs so
+          the UI stays responsive, saved progress and failure states, and
+          tests covering the path from stored output to the screen. Most of
+          the hard problems are reliability problems — what the user sees when
+          generation is slow, wrong, or fails.
         </p>
       </Card>
       <Card>

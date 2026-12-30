@@ -39,11 +39,11 @@
     <div class="role-head"><span class="role-title">Software Engineer, Meta</span><span class="dates">Apr 2024 — Present</span></div>
     <div class="location">San Francisco Bay Area</div>
     <ul>
-      <li>Build the tools sales teams and managers use to track opportunities, review performance, and decide where to focus.</li>
-      <li>Dashboards and configurable workspaces with trend charts, custom views, alerts, and progress tables; simplified the GraphQL data layer behind them so views share logic and compute data on demand.</li>
-      <li>Made large data tables faster to load and easier to use: split table-cell code so each view ships only the renderers it needs, and removed count queries for numbers the UI never displayed, verifying relied-upon counts still appeared.</li>
-      <li>Storage migration: fixed filtering and missing-value mismatches between old and new storage, and built consistency checks that flag drift before it becomes wrong data in the product.</li>
-      <li>Generative AI writing features in production: structured context for the model, background generation jobs, progress and failure states in the UI, and tests from stored output to the screen.</li>
+      <li>Built the foundation for a configurable sales workspace: instead of a separate dashboard per team, a shared framework lets teams configure widgets and table columns and export the data they work with.</li>
+      <li>Helped redesign recommendation workflows — how sales teams edit, dismiss, and restore recommendations, and how those decisions stay consistent in reporting — across the interface, backend state changes, and reporting rules.</li>
+      <li>Performance and reliability: replaced per-item backend lookups with one shared query, streamed large CSV exports in batches instead of holding them in memory, and added end-to-end browser coverage for key workflows.</li>
+      <li>Built an MCP tool that lets an AI assistant retrieve structured application data through an existing API, and contributed representative questions to evaluate it.</li>
+      <li>AI-generated writing in production: designed the initial generation flow, then helped move generation into background jobs with persisted status, progress, and failure states in the UI.</li>
     </ul>
   </div>
 
