@@ -4,13 +4,13 @@
     "title": "Software Engineer",
     "dates": "Apr 2024 — Present",
     "location": "San Francisco Bay Area",
-    "summary": "I build the tools sales teams and managers use to track opportunities, review performance, and decide where to focus — dashboards and tables on the surface, GraphQL APIs, background jobs, and data systems underneath.",
+    "summary": "I build software that helps sales teams track opportunities, act on recommendations, and see what happened — configurable workspaces on the surface, GraphQL APIs, background jobs, and data systems underneath. I drive technical design across teams and mentor engineers ramping up.",
     "highlights": [
-      "Build the tools sales teams and managers use to track opportunities, review performance, and decide where to focus.",
-      "Dashboards and configurable workspaces with trend charts, custom views, alerts, and progress tables; simplified the GraphQL data layer behind them so views share logic and compute data on demand.",
-      "Made large data tables faster to load and easier to use: split table-cell code so each view ships only the renderers it needs, and removed count queries for numbers the UI never displayed, verifying relied-upon counts still appeared.",
-      "Storage migration: fixed filtering and missing-value mismatches between old and new storage, and built consistency checks that flag drift before it becomes wrong data in the product.",
-      "Generative AI writing features in production: structured context for the model, background generation jobs, progress and failure states in the UI, and tests from stored output to the screen."
+      "Led the foundation for a configurable sales workspace used by multiple teams: instead of a separate dashboard per team, a shared framework lets teams configure widgets and table columns and export the data they work with.",
+      "Authored the technical design for recommendation workflows — how sales teams edit, dismiss, and restore recommendations, and how those decisions stay consistent in reporting — and implemented the lifecycle across the interface and backend state changes.",
+      "Performance and reliability: replaced per-item backend lookups with one shared query, streamed large CSV exports in batches instead of holding them in memory, added end-to-end browser coverage for key workflows, and diagnose and fix production problems in the systems I own.",
+      "Designed and built an MCP tool that lets an AI assistant retrieve structured application data through an existing API, reusing the current data path instead of building a second one; contributed representative questions to evaluate it.",
+      "Designed and built the initial AI-generated writing flow in production, then moved generation into background jobs with persisted status, progress, and failure states in the UI."
     ]
   },
   {

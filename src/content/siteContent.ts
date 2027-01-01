@@ -18,14 +18,14 @@ export const capabilities: ICapability[] = [
   {
     icon: faChartLine,
     title: 'End-to-end product engineering',
-    body: 'Complete features from first sketch to shipped UI — interfaces, workflows, and the data-heavy surfaces (dashboards, workspaces, large tables) where they help.',
+    body: 'Complete features from first sketch to shipped UI — configurable workspaces, interactive tables, and workflows where a user decision can be reversed and still carry through to reporting.',
     items: ['React', 'TypeScript', 'Data visualization', 'Accessibility'],
   },
   {
     icon: faLayerGroup,
     title: 'APIs and data systems',
-    body: 'GraphQL APIs, background jobs, and workflow state — plus storage that stays consistent through migrations.',
-    items: ['GraphQL', 'Async jobs', 'Data correctness', 'Migrations'],
+    body: 'GraphQL APIs, state transitions, background jobs, and batch processing — including query batching and streaming exports that keep large workloads fast and memory-light.',
+    items: ['GraphQL', 'Async jobs', 'Batch processing', 'Data correctness'],
   },
   {
     icon: faCode,
